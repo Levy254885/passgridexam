@@ -102,3 +102,11 @@ exports.adminSetPrivatePath = onCall(async (req) => {
 });
 exports.onUserCreate = require("firebase-functions/v1").auth.user().onCreate((u) =>
   db.doc(`users/${u.uid}`).set({ email: u.email || "", displayName: u.displayName || "", createdAt: admin.firestore.FieldValue.serverTimestamp() }));
+const ADMIN_EMAIL = defineString("ADMIN_EMAIL");
+exports.claimFirstAdmin = onCall(async (req) => {
+  const email = (req.auth?.token.email || "").toLowerCase();
+  if (!email || email !== ADMIN_EMAIL.value().toLowerCase())
+    throw new HttpsError("permission-denied", "This account is not the owner account.");
+  await admin.auth().setCustomUserClaims(req.auth.uid, { admin: true });
+  return { ok: true };
+});
