@@ -29,5 +29,5 @@ export default async function Page({ params }: { params: { category: string; slu
         <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white" /></div>
       <p className="mt-2 text-xs text-slate-500">Full document unlocks after purchase.</p></div>
     <aside className="h-fit rounded border p-4 md:sticky md:top-20"><p className="text-3xl font-extrabold">{money(r.price, r.currency)}</p>
-      <div className="mt-3"><AddToCart id={r.id} /></div><SaveButton id={r.id} /><p className="mt-3 text-xs text-slate-500">Secure card payment via Stripe. Instant access in your library.</p></aside></article>{rel.length > 0 && <section className="mx-auto mt-10 max-w-6xl px-4"><h2 className="mb-3 text-xl font-bold">Related resources</h2><div className="grid grid-cols-2 gap-3 md:grid-cols-4">{rel.map((x) => <Card key={x.id} r={x} />)}</div></section>}</>);
+      <div className="mt-3"><AddToCart id={r.id} /></div><SaveButton id={r.id} /><p className="mt-3 text-xs text-slate-500">Pay with M-Pesa or card via Paystack. Instant access in your library.</p></aside></article>{rel.length > 0 && <section className="mx-auto mt-10 max-w-6xl px-4"><h2 className="mb-3 text-xl font-bold">Related resources</h2><div className="grid grid-cols-2 gap-3 md:grid-cols-4">{rel.map((x) => <Card key={x.id} r={x} />)}</div></section>}</>);
 }
