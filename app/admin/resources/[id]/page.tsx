@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { collection, doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
 import { api } from "@/lib/api";
 import { db } from "@/lib/firebase";
-const blank: any = { title: "", slug: "", description: "", subjectId: "", academicLevel: "Undergraduate", resourceType: "Academic writing", examinationBoard: "", year: "", price: 0, currency: "usd", coverImage: "", previewContent: "", keywords: "", status: "draft", seoTitle: "", seoDescription: "" };
+const blank: any = { title: "", slug: "", description: "", subjectId: "", academicLevel: "Undergraduate", resourceType: "Academic writing", examinationBoard: "", year: "", price: 0, currency: "kes", coverImage: "", previewContent: "", keywords: "", status: "draft", seoTitle: "", seoDescription: "" };
 export default function Editor({ params }: { params: { id: string } }) {
   const isNew = params.id === "new"; const [id] = useState(() => (isNew ? doc(collection(db, "resources")).id : params.id));
   const [f, setF] = useState<any>(blank); const [msg, setMsg] = useState("");
@@ -30,7 +30,7 @@ export default function Editor({ params }: { params: { id: string } }) {
   const inp = "w-full rounded border border-slate-300 px-2 py-1.5 text-sm"; const L = ({ k, l, t = "input" }: any) => (<label className="block text-sm">{l}{t === "ta" ? <textarea rows={4} className={inp} value={f[k]} onChange={on(k)} /> : <input className={inp} value={f[k]} onChange={on(k)} />}</label>);
   return (<div className="max-w-2xl space-y-3"><h1 className="text-2xl font-bold">{isNew ? "New" : "Edit"} resource</h1>
     <L k="title" l="Title" /><L k="slug" l="Slug" /><L k="description" l="Description" t="ta" /><L k="subjectId" l="Subject (e.g. biology)" /><L k="academicLevel" l="Academic level" /><L k="resourceType" l="Resource type" />
-    <L k="examinationBoard" l="Examination board" /><L k="year" l="Year" /><L k="price" l="Price (major units, e.g. 4.99)" /><L k="currency" l="Currency (usd, eur, gbp…)" /><L k="keywords" l="Keywords (comma separated)" />
+    <L k="examinationBoard" l="Examination board" /><L k="year" l="Year" /><L k="price" l="Price in KES (e.g. 499)" /><L k="currency" l="Currency (keep kes: M-Pesa works in KES only)" /><L k="keywords" l="Keywords (comma separated)" />
     <L k="previewContent" l="Public preview text (sample only)" t="ta" /><L k="seoTitle" l="SEO title" /><L k="seoDescription" l="Meta description" />
     <label className="block text-sm">Status<select className={inp} value={f.status} onChange={on("status")}><option>draft</option><option>published</option><option>archived</option></select></label>
     <label className="block text-sm">Cover image (Cloudinary){f.coverImage && <span className="ml-2 text-slate-500">{f.coverImage}</span>}<input type="file" accept="image/*" onChange={(e) => cover(e.target.files?.[0])} className={inp} /></label>
