@@ -13,7 +13,6 @@ export default function Order({ params }: { params: { id: string } }) {
   const row = (k: string, v: any) => <tr className="border-b"><th className="w-40 p-2 text-left font-medium text-slate-500">{k}</th><td className="break-all p-2">{v}</td></tr>;
   return (<div className="max-w-2xl"><Link href="/admin/orders" className="text-sm text-sky-700">← All orders</Link><h1 className="mt-2 text-2xl font-bold">Order {params.id}</h1>
     <table className="mt-4 w-full text-sm"><tbody>{row("Status", o.status)}{row("Total", money(o.total, o.currency))}{row("Customer", <Link className="text-sky-700" href={`/admin/users/${o.uid}`}>{email || o.uid}</Link>)}
-      {row("Created", fmt(o.createdAt))}{row("Paid", fmt(o.paidAt))}{row("Stripe session", o.stripeSessionId || "-")}
-      {row("Stripe payment", o.paymentIntent ? <a className="text-sky-700" target="_blank" rel="noreferrer" href={`https://dashboard.stripe.com/payments/${o.paymentIntent}`}>{o.paymentIntent}</a> : "-")}</tbody></table>
+      {row("Created", fmt(o.createdAt))}{row("Paid", fmt(o.paidAt))}{row("Payment reference", o.reference || "-")}{row("Gateway", o.gateway || "-")}</tbody></table>
     <h2 className="mb-2 mt-6 font-bold">Resources in this order</h2><ul className="divide-y rounded border text-sm">{(o.resourceIds || []).map((id: string) => <li key={id} className="p-3"><Link className="text-sky-700" href={`/admin/resources/${id}`}>{titles[id] || id}</Link></li>)}</ul></div>);
 }
