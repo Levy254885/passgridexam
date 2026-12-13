@@ -10,7 +10,8 @@ export default function Dash() {
   useEffect(() => { setPaid(new URLSearchParams(location.search).has("order"));
     if (!auth) { setErr("Firebase is not configured on this site."); setState("error"); return; }
     return onAuthStateChanged(auth, async (u) => { if (!u) { location.href = "/login?next=/dashboard"; return; } setEmail(u.email || ""); setVerified(u.emailVerified);
-      try { const p = await getDocs(query(collection(db, "purchases"), where("uid", "==", u.uid)));
+      try { const oid = new URLSearchParams(location.search).get("order"); if (oid) { try { await api("/api/paystack/verify", { orderId: oid }); } catch {} }
+        const p = await getDocs(query(collection(db, "purchases"), where("uid", "==", u.uid)));
         const rs = await Promise.all(p.docs.map((d) => getDoc(doc(db, "resources", d.data().resourceId))));
         setItems(rs.filter((r) => r.exists()).map((r) => ({ id: r.id, ...r.data() } as Resource)));
         const o = await getDocs(query(collection(db, "orders"), where("uid", "==", u.uid)));
@@ -24,7 +25,7 @@ export default function Dash() {
     <div className="mt-3 rounded border p-3 text-sm"><p><b>Account:</b> {email} {verified ? "(email verified)" : "(email not verified)"}</p>
       <div className="mt-2 flex flex-wrap gap-4 text-sky-700">{!verified && <button onClick={() => sendEmailVerification(auth.currentUser!).then(() => setNote("Verification email sent."))}>Send verification email</button>}
         <button onClick={() => sendPasswordResetEmail(auth, email).then(() => setNote("Password reset email sent."))}>Change password</button></div>{note && <p role="status" className="mt-2 text-green-700">{note}</p>}</div>
-    {paid && <p role="status" className="mt-3 rounded bg-green-50 p-3 text-sm text-green-800">Thanks! Your purchase appears below once Stripe confirms the payment (usually within seconds). Refresh if it is not there yet.</p>}
+    {paid && <p role="status" className="mt-3 rounded bg-green-50 p-3 text-sm text-green-800">Thanks! Your purchase appears below once Paystack confirms the payment (usually within seconds). Refresh if it is not there yet.</p>}
     {!items.length ? <p className="mt-4 text-slate-500">No purchases yet.</p> : <ul className="mt-4 divide-y rounded border">{items.map((i) => <li key={i.id} className="flex items-center justify-between p-3"><span>{i.title}</span>
       <button onClick={() => dl(i.id)} className="rounded bg-sky-600 px-3 py-1.5 text-sm text-white">Download</button></li>)}</ul>}
     <h2 className="mb-2 mt-8 text-lg font-bold">Saved resources</h2>{!saved.length ? <p className="text-sm text-slate-500">Nothing saved yet.</p> : <ul className="divide-y rounded border text-sm">{saved.map((r) => <li key={r.id} className="p-3"><a className="text-sky-700" href={`/resources/${r.subjectId}/${r.slug}`}>{r.title}</a></li>)}</ul>}
