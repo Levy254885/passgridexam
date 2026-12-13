@@ -22,5 +22,5 @@ export default function Cart() {
         <span className="flex items-center gap-4"><b>{money(i.price, i.currency)}</b><button onClick={() => remove(i.id)} className="text-sm text-red-600">Remove</button></span></li>)}</ul>
       <p className="mt-4 text-right text-lg font-bold">Total {money(total, items[0].currency)}</p>
       {err && <p role="alert" className="mt-2 text-sm text-red-600">{err}</p>}
-      <button disabled={busy} onClick={checkout} className="mt-3 w-full rounded bg-brand px-4 py-3 font-semibold text-white disabled:opacity-50">{busy ? "Redirecting to Stripe…" : "Pay securely with card"}</button></>}</div>);
+      <button disabled={busy} onClick={checkout} className="mt-3 w-full rounded bg-brand px-4 py-3 font-semibold text-white disabled:opacity-50">{busy ? "Redirecting to Paystack…" : "Pay with M-Pesa or card"}</button></>}</div>);
 }
