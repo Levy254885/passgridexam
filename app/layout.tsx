@@ -16,5 +16,5 @@ export default async function Root({ children }: { children: React.ReactNode }) 
       <div><p className="font-bold text-slate-900">PassGridExam</p><p className="mt-1">Academic writing guides, exam practice and study resources for students worldwide.</p></div>
       <div><p className="font-bold text-slate-900">Explore</p><ul className="mt-1 space-y-1"><li><Link href="/resources">All resources</Link></li><li><Link href="/academic-writing">Academic writing</Link></li><li><Link href="/exams">Exams</Link></li><li><Link href="/contact">Contact</Link></li><li><Link href="/terms">Terms</Link></li><li><Link href="/privacy">Privacy</Link></li><li><Link href="/refunds">Refunds</Link></li></ul></div>
       <div><p className="font-bold text-slate-900">Support</p><ul className="mt-1 space-y-1"><li><a href="tel:+14245883304">+1 (424) 588-3304</a></li><li><a href="mailto:topliveexams@gmail.com" className="break-all">topliveexams@gmail.com</a></li></ul></div></div>
-    <p className="mt-6 text-center text-xs text-slate-500">© PassGridExam · Payments by Stripe · We never store card details</p></footer></body></html>);
+    <p className="mt-6 text-center text-xs text-slate-500">© PassGridExam · Payments by Paystack · We never store card details</p></footer></body></html>);
 }
